@@ -1,0 +1,356 @@
+/* ANTIGRAVITY - DESIGN SYSTEM */
+:root {
+    --bg-color: #0A0A0A;
+    --card-bg: #141414;
+    --accent-color: #F59E0B;
+    /* Electric Amber */
+    --accent-glow: rgba(245, 158, 11, 0.4);
+    --text-primary: #F9FAFB;
+    --text-secondary: #9CA3AF;
+    --success: #10B981;
+    --error: #EF4444;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow: hidden;
+    /* App feel */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-left: 1px solid #222;
+    border-right: 1px solid #222;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: var(--accent-color);
+}
+
+.tagline {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+}
+
+.status-indicator {
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+/* Scanner Section */
+.scanner-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.mode-selector {
+    margin-bottom: 20px;
+}
+
+.mode-selector label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.mode-selector select {
+    width: 100%;
+    background: var(--card-bg);
+    color: var(--accent-color);
+    border: 2px solid #333;
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+}
+
+.mode-selector select:focus {
+    border-color: var(--accent-color);
+}
+
+/* Viewport Wrapper */
+.viewport-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #111;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+#reader {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+/* Custom Scanner Overlay */
+.scanner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 4px solid var(--accent-color);
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: 0;
+    border-bottom: 0;
+}
+
+.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: 0;
+    border-bottom: 0;
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: 0;
+    border-top: 0;
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: 0;
+    border-top: 0;
+}
+
+.scan-line {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: var(--accent-color);
+    box-shadow: 0 0 15px var(--accent-color);
+    animation: scan 3s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes scan {
+
+    0%,
+    100% {
+        top: 30px;
+    }
+
+    50% {
+        top: calc(100% - 32px);
+    }
+}
+
+/* Result Panel */
+.result-panel {
+    background: var(--card-bg);
+    border-top: 4px solid #333;
+    margin-top: 20px;
+    padding: 15px;
+}
+
+.result-header {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.status-text {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+
+.data-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+footer {
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #444;
+    color: var(--text-primary);
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+}
+
+.footer-info {
+    font-size: 0.6rem;
+    text-align: center;
+    color: #444;
+    letter-spacing: 0.2em;
+    font-weight: 900;
+}
+
+/* Feedback Overlay */
+.feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    /* Controlled by JS */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.feedback-box {
+    background: #000;
+    border: 2px solid var(--accent-color);
+    width: 100%;
+    max-width: 350px;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.feedback-box h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+}
+
+.feedback-box p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.timer-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--accent-color);
+    width: 100%;
+}
+
+.feedback-overlay.success .feedback-box {
+    border-color: var(--success);
+}
+
+.feedback-overlay.success .feedback-box h2 {
+    color: var(--success);
+}
+
+.feedback-overlay.success .timer-bar {
+    background: var(--success);
+}
+
+.feedback-overlay.error .feedback-box {
+    border-color: var(--error);
+}
+
+.feedback-overlay.error .feedback-box h2 {
+    color: var(--error);
+}
+
+.feedback-overlay.error .timer-bar {
+    background: var(--error);
+}
+
+.feedback-overlay.warning .feedback-box {
+    border-color: var(--accent-color);
+}
+
+.feedback-overlay.warning .feedback-box h2 {
+    color: var(--accent-color);
+}
+
+.feedback-overlay.warning .timer-bar {
+    background: var(--accent-color);
+}
+
+/* Animation for timer bar */
+.timer-active {
+    animation: timer 2s linear forwards;
+}
+
+@keyframes timer {
+    0% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0%;
+    }
+}

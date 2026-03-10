@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiGravity | Print QR Cards</title>
+    <link rel="stylesheet" href="/qr-generator/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* Print-First Styles */
+        body {
+            background: white;
+            color: black;
+            padding: 20px;
+        }
+
+        .print-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #000;
+        }
+
+        .print-header h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #000;
+            letter-spacing: -0.05em;
+            margin-bottom: 5px;
+        }
+
+        .print-header p {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .qr-card {
+            background: white;
+            border: 2px solid #000;
+            padding: 15px;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .qr-card .id-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .qr-card .qr-code {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .qr-card .name-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
+            margin-top: 8px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .qr-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .qr-card {
+                border: 1px solid #000;
+            }
+
+            .print-header {
+                display: none;
+            }
+
+            .print-btn {
+                display: none;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 30px;
+            background: #F59E0B;
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-header">
+        <h1>ANTIGRAVITY</h1>
+        <p>Student QR Access Cards • Generated on <span id="print-date"></span></p>
+    </div>
+
+    <div id="qr-output" class="qr-grid">
+        <div class="no-data">Loading QR codes...</div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ PRINT</button>
+
+    <script>
+        // Set print date
+        document.getElementById('print-date').textContent = new Date().toLocaleDateString();
+
+        // Get data from localStorage (set by main page)
+        const qrData = localStorage.getItem('qrCardsData');
+
+        if (qrData) {
+            const data = JSON.parse(qrData);
+            const container = document.getElementById('qr-output');
+            container.innerHTML = '';
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'qr-card';
+
+                const idLabel = document.createElement('div');
+                idLabel.className = 'id-label';
+                idLabel.textContent = item.id;
+
+                const qrDiv = document.createElement('div');
+                qrDiv.className = 'qr-code';
+
+                const nameLabel = document.createElement('div');
+                nameLabel.className = 'name-label';
+                nameLabel.textContent = item.name || '---';
+
+                card.appendChild(idLabel);
+                card.appendChild(qrDiv);
+                card.appendChild(nameLabel);
+                container.appendChild(card);
+
+                new QRCode(qrDiv, {
+                    text: item.id,
+                    width: 150,
+                    height: 150,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            });
+
+            // Clear storage after use
+            localStorage.removeItem('qrCardsData');
+        } else {
+            document.querySelector('.no-data').textContent = 'No QR data found. Please generate from the main page.';
+        }
+    </script>
+</body>
+
+</html>

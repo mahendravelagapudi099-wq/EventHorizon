@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AntiGravity | QR Student Access</title>
+    <link rel="stylesheet" href="/scanner/styles.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <!-- html5-qrcode library -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="brand">
+                <span class="logo">ANTIGRAVITY</span>
+                <span class="tagline">SYSTEM ACCESS v2.0 PRO</span>
+            </div>
+            <div class="status-indicator" id="network-status">ONLINE</div>
+        </header>
+
+        <main>
+            <div class="scanner-section">
+                <!-- UI Mode Toggle -->
+                <div class="mode-selector">
+                    <label for="scan-mode">LOG MODE</label>
+                    <select id="scan-mode">
+                        <option value="CHECK-IN">CHECK-IN</option>
+                        <option value="CHECK-OUT">CHECK-OUT</option>
+                    </select>
+                </div>
+
+                <!-- QR Viewport -->
+                <div class="viewport-wrapper">
+                    <div id="reader"></div>
+                    <div class="scanner-overlay">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-panel" id="result-panel">
+                <div class="result-header">LAST SCAN RESULT</div>
+                <div class="result-content">
+                    <div id="result-status" class="status-text"></div>
+                    <div id="result-data" class="data-text"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <button id="toggle-camera" class="btn-secondary">SWITCH CAMERA</button>
+            <div class="footer-info">PROPRIETARY ACCESS SYSTEM</div>
+        </footer>
+    </div>
+
+    <!-- Feedback Overlay (hidden by default) -->
+    <div id="feedback-overlay" class="feedback-overlay" style="display: none;">
+        <div class="feedback-box">
+            <h2 id="feedback-title"></h2>
+            <p id="feedback-msg"></p>
+            <div class="timer-bar"></div>
+        </div>
+    </div>
+
+    <script src="/scanner/app.js"></script>
+</body>
+
+</html>

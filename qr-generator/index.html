@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiGravity | QR Generator</title>
+    <link rel="stylesheet" href="/qr-generator/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <!-- SheetJS for Excel parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- QRCode.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="admin-container no-print">
+        <header>
+            <div class="brand">
+                <span class="logo">ANTIGRAVITY</span>
+                <span class="tagline">ADMIN QR GENERATOR</span>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <div class="instructions">
+                <h3>BATCH GENERATE QR CARDS</h3>
+                <p>Choose input method:</p>
+            </div>
+
+            <!-- Excel File Upload -->
+            <div class="file-upload-section">
+                <label for="excel-file" class="file-label">
+                    <span class="file-icon">📁</span>
+                    <span>Upload Excel File</span>
+                </label>
+                <input type="file" id="excel-file" accept=".xlsx, .xls, .csv" />
+                <span id="file-name" class="file-name"></span>
+            </div>
+
+            <div class="divider">OR</div>
+
+            <!-- CSV Text Input -->
+            <div class="instructions">
+                <p>Paste Student ID and Name (optional) in CSV format:</p>
+                <code>STU001, Rahul Kumar</code>
+            </div>
+
+            <textarea id="csv-input" placeholder="ID1, Name1&#10;ID2, Name2&#10;ID3, Name3"></textarea>
+
+            <div class="actions">
+                <button id="generate-btn" class="btn-primary">GENERATE CARDS</button>
+                <button id="print-btn" class="btn-secondary">PRINT ALL</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Output Grid (Printable) -->
+    <div id="qr-output" class="qr-grid">
+        <!-- Cards will be injected here -->
+    </div>
+
+    <script src="/qr-generator/app.js"></script>
+</body>
+
+</html>

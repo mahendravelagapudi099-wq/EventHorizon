@@ -1,0 +1,10 @@
+# Netlify redirects for AntiGravity
+
+# Redirect root to scanner
+/               /scanner/index.html    200
+
+# Both apps are accessible at their paths
+/scanner        /scanner/index.html    200
+/scanner/*      /scanner/index.html    200
+/qr-generator   /qr-generator/index.html  200
+/qr-generator/* /qr-generator/index.html  200

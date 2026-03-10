@@ -1,0 +1,30 @@
+[build]
+  # Build command (empty for static site)
+  command = ""
+  # Publish directory (root for this project)
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/scanner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/scanner"
+  to = "/scanner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/scanner/*"
+  to = "/scanner/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/qr-generator"
+  to = "/qr-generator/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/qr-generator/*"
+  to = "/qr-generator/index.html"
+  status = 200
